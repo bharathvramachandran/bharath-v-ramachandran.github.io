@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bharath V Ramachandran, backend developer</title>
+<meta name="description" content="Backend developer at Zoho Corporation. APIs, data and AI agents, mostly in Java and SQL.">
+<link rel="alternate" type="text/markdown" href="profile.md" title="Profile in Markdown">
+<link rel="alternate" type="application/json" href="profile.json" title="Profile in JSON">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' %3E%3Crect width='24' height='24' rx='5' fill='%2316242d'/%3E%3Crect x='4' y='5' width='16' height='6' rx='1.5' fill='%23fff'/%3E%3Crect x='4' y='13' width='16' height='6' rx='1.5' fill='%23fff'/%3E%3Ccircle cx='7.5' cy='8' r='1.4' fill='%2316242d'/%3E%3Ccircle cx='7.5' cy='16' r='1.4' fill='%23ffc61a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --steel: #edf1f3;
+  --ink: #16242d;
+  --muted: #4a5d69;
+  --line: #c3ced5;
+  --cable: #ffc61a;
+  --fault: #c5351f;
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: "Martian Mono", ui-monospace, Menlo, monospace;
+}
+
+*, ::before { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+/* Sizes are in rem, so the whole layout grows with the window above laptop size. */
+html { font-size: max(100%, min(100vw / 92, 100vh / 54, 200%)); }
+
+body {
+  background: var(--steel);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+}
+
+.wrap { max-width: 86rem; margin: 0 auto; padding: 1.5rem 1.5rem 6rem; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--cable); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+a:hover { background: var(--cable); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Icons: one line-drawn set, applied with data-icon and coloured by the surrounding text */
+[data-icon]::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 0.45em; vertical-align: -0.2em; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+h2[data-icon]::before { width: 0.85em; height: 0.85em; margin-right: 0.35em; vertical-align: -0.08em; }
+.node[data-icon]::before { width: 1.4em; height: 1.4em; vertical-align: -0.35em; }
+.tile[data-icon]::before { display: block; width: 2rem; height: 2rem; margin: 0 0 0.75rem; }
+[data-icon="server"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3.5' width='18' height='7' rx='1.5'/%3E%3Crect x='3' y='13.5' width='18' height='7' rx='1.5'/%3E%3Cpath d='M7 7v.01M7 17v.01M11 7h6M11 17h6'/%3E%3C/svg%3E"); }
+[data-icon="logs"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l3 3-3 3M10 8h11M3 16h18M3 20.5h12'/%3E%3C/svg%3E"); }
+[data-icon="chip"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='1.5'/%3E%3Crect x='10' y='10' width='4' height='4'/%3E%3Cpath d='M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5'/%3E%3C/svg%3E"); }
+[data-icon="plug"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2.5V8M15 2.5V8M6 8h12v3.5a6 6 0 0 1-12 0zM12 17.5v4'/%3E%3C/svg%3E"); }
+[data-icon="braces"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 3.5H7.5A2.5 2.5 0 0 0 5 6v3.5A2.5 2.5 0 0 1 3 12a2.5 2.5 0 0 1 2 2.5V18a2.5 2.5 0 0 0 2.5 2.5h1M15.5 3.5h1A2.5 2.5 0 0 1 19 6v3.5A2.5 2.5 0 0 0 21 12a2.5 2.5 0 0 0-2 2.5V18a2.5 2.5 0 0 1-2.5 2.5h-1'/%3E%3C/svg%3E"); }
+[data-icon="file"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5zM14 2.5v5h5M8.5 12.5h7M8.5 16.5h7'/%3E%3C/svg%3E"); }
+[data-icon="laptop"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='4.5' width='15' height='11' rx='1.5'/%3E%3Cpath d='M2 19.5h20'/%3E%3C/svg%3E"); }
+[data-icon="container"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l9 4.75v9.5l-9 4.75-9-4.75v-9.5zM3 7.25l9 4.75 9-4.75M12 12v9.5'/%3E%3C/svg%3E"); }
+[data-icon="clock"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E"); }
+[data-icon="mail"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='1.5'/%3E%3Cpath d='M3.5 6.5L12 13l8.5-6.5'/%3E%3C/svg%3E"); }
+[data-icon="linkedin"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.3 2.3 0 0 1 4.5 0V17'/%3E%3C/svg%3E"); }
+[data-icon="x"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3.5 3.5h4.3l12.7 17h-4.3zM20 3.5l-7.2 7.7M10.6 13.3L4 20.5'/%3E%3C/svg%3E"); }
+[data-icon="region"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5c4-4.5 6.5-7.8 6.5-11.5a6.5 6.5 0 0 0-13 0c0 3.7 2.5 7 6.5 11.5z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E"); }
+[data-icon="cloud"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18.5a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10.5a4 4 0 0 1-.5 8z'/%3E%3C/svg%3E"); }
+[data-icon="globe"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18'/%3E%3C/svg%3E"); }
+[data-icon="database"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5.5' rx='7.5' ry='2.8'/%3E%3Cpath d='M4.5 5.5v13c0 1.5 3.3 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.3 2.8 7.5 2.8s7.5-1.3 7.5-2.8'/%3E%3C/svg%3E"); }
+[data-icon="queue"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='7' width='5' height='10' rx='1'/%3E%3Crect x='9.5' y='7' width='5' height='10' rx='1'/%3E%3Cpath d='M17.5 12h4.5M19.5 9.5L22 12l-2.5 2.5'/%3E%3C/svg%3E"); }
+[data-icon="bolt"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z'/%3E%3C/svg%3E"); }
+[data-icon="alert"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 17.5H2zM12 10v4.5M12 17.5v.01'/%3E%3C/svg%3E"); }
+[data-icon="wrench"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 6.5a5 5 0 0 1-6.7 6L7 19.3a2 2 0 0 1-2.8-2.8L11 9.7a5 5 0 0 1 6-6.7l-3 3 .5 3 3 .5z'/%3E%3C/svg%3E"); }
+[data-icon="check"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.8 2.8L16 9.5'/%3E%3C/svg%3E"); }
+[data-icon="branch"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6.5' cy='5' r='2.3'/%3E%3Ccircle cx='6.5' cy='19' r='2.3'/%3E%3Ccircle cx='17.5' cy='8' r='2.3'/%3E%3Cpath d='M6.5 7.3v9.4M17.5 10.3c0 3.7-11 2.2-11 6.4'/%3E%3C/svg%3E"); }
+[data-icon="back"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12H4M10 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+[data-icon="pulse"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12h4.5l3-7.5 5 15 3-7.5H22'/%3E%3C/svg%3E"); }
+[data-icon="play"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4l12 8-12 8z'/%3E%3C/svg%3E"); }
+[data-icon="pause"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5v14M16 5v14'/%3E%3C/svg%3E"); }
+[data-icon="stop"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='5.5' width='13' height='13' rx='1'/%3E%3C/svg%3E"); }
+[data-icon="copy"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='12' height='12' rx='1.5'/%3E%3Cpath d='M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5'/%3E%3C/svg%3E"); }
+[data-icon="pen"] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.2-4.7L16.6 3.9l3.5 3.5L8.7 18.8zM13.8 6.7l3.5 3.5'/%3E%3C/svg%3E"); }
+.still #motion { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4l12 8-12 8z'/%3E%3C/svg%3E"); }
+
+/* Top bar: page menu and developer views */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-bottom: 1rem; }
+.menu { display: flex; align-items: center; gap: 1.75rem; font-weight: 500; }
+.menu a { padding: 0.35rem 0; border-bottom: 3px solid transparent; text-decoration: none; }
+.menu a[aria-current] { border-color: var(--cable); }
+.menu .brand { margin-right: 0.75rem; font-weight: 700; }
+.switch:not([hidden]) { display: grid; }
+.switch { position: relative; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.switch button {
+  min-width: 4.5rem; padding: 0.5rem 1rem; border: 0;
+  background: transparent; color: inherit; font: 500 1rem/1.5 var(--sans); cursor: pointer;
+}
+.switch::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 50%; background: var(--cable); opacity: 0; transition: transform 0.35s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.2s; }
+.switch[data-selected="api"]::before { opacity: 1; }
+.switch[data-selected="raw"]::before { opacity: 1; transform: translateX(100%); }
+.still .switch::before { transition: none; }
+.switch button { position: relative; background: none; }
+.switch button:focus-visible { outline-offset: -5px; }
+
+/* Intro */
+.intro { padding: 2.5rem 0 4rem; }
+h1 { font-size: clamp(2.75rem, 9vw, 5.75rem); line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; }
+.lead { max-width: 36em; margin-top: 1.75rem; font-size: 1.3125rem; line-height: 1.5; }
+.links { display: grid; grid-template: auto auto / max-content max-content; grid-auto-flow: column; justify-items: start; gap: 0.75rem 1.75rem; margin-top: 1.75rem; font-weight: 500; }
+
+/* System map: section navigation drawn as a small backend */
+.map { position: relative; display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; font: 400 0.8125rem/1.4 var(--mono); }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.map path { fill: none; stroke: #93a5b0; stroke-width: 2; }
+.map path.down { stroke-dasharray: 5 5; }
+.map circle { fill: var(--cable); stroke: var(--ink); stroke-width: 1.5; }
+.map circle.response { fill: var(--ink); }
+.map circle.failed { fill: var(--fault); stroke: var(--fault); }
+.map ul { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+.node { display: block; padding: 0.6rem 0.9rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; text-decoration: none; transition: background-color 0.35s; }
+.node.down { border-style: dashed; border-color: #93a5b0; background: none; color: var(--muted); }
+.node.hit { background: var(--cable); transition-duration: 0s; }
+.node.down.hit { background: #f6c9c1; }
+
+button.node { color: inherit; font: inherit; cursor: pointer; }
+.node:hover { background: var(--cable); }
+.reply { min-height: 3em; margin: 1.5rem 0 0 auto; max-width: 30rem; text-align: right; color: var(--muted); font: 400 0.8125rem/1.5 var(--mono); }
+
+/* Sections */
+.section { position: relative; padding: 2rem 0 2.5rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; margin-bottom: 2rem; }
+h2 { font-size: clamp(2.125rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.03em; }
+h2:focus { outline: none; }
+h3 { font-size: 1.375rem; line-height: 1.3; }
+.status { color: var(--muted); font: 400 0.8125rem/1.4 var(--mono); }
+.status.failed { color: var(--fault); }
+
+/* Content streams in from the left when a section is served */
+.streaming .piece { animation: stream 0.55s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * 60ms) backwards; }
+.streaming .load i { animation: grow 0.9s cubic-bezier(0.3, 0, 0.2, 1) 0.9s backwards; }
+@keyframes stream { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -1rem 0 0); } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* Blog: a list of posts, and one page for each post */
+.posts { padding: 0; list-style: none; }
+.posts li { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1.5rem 0; border-top: 1.5px solid var(--line); }
+.posts time { padding-top: 0.45rem; }
+.posts time, .post-meta { color: var(--muted); font: 400 0.8125rem/1.5 var(--mono); }
+.posts h3 { font-size: 1.625rem; letter-spacing: -0.015em; }
+.posts h3 a { text-decoration-color: transparent; }
+.posts h3 a::after { content: ""; position: absolute; inset: 0; } /* The whole row opens the post. */
+.posts li:hover h3 a { text-decoration-color: var(--cable); }
+.posts p { max-width: 42rem; margin-top: 0.35rem; }
+.post .section-head { margin-bottom: 0.75rem; }
+.post-meta { order: 1; flex-basis: 100%; }
+.post .summary { max-width: 42rem; margin-bottom: 2rem; font-size: 1.3125rem; line-height: 1.5; }
+.post-body { max-width: 42rem; }
+.post-body > * + * { margin-top: 1rem; }
+.post-body > * + h3 { margin-top: 2rem; }
+.post-body ul, .post-body ol { padding-left: 1.25rem; }
+.post-body code { font: 400 0.875em/1.6 var(--mono); }
+.post-body pre { padding: 1rem 1.25rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; overflow-x: auto; }
+.post-body img { max-width: 100%; }
+
+.reach button, .composer button { padding: 0.6rem 1.1rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; font: 500 1rem/1.5 var(--sans); cursor: pointer; }
+.reach button:hover, .composer button:hover { background: var(--cable); color: var(--ink); }
+
+.job { display: grid; grid-template-columns: 1fr 19rem; gap: 1.5rem 3rem; align-items: center; }
+.job + .job { margin-top: 3.5rem; }
+.period { color: var(--muted); }
+.job ul { margin-top: 0.75rem; padding-left: 1.1rem; }
+.job li + li { margin-top: 0.5rem; }
+.job li::marker { color: var(--muted); }
+
+.figure svg { display: block; width: 100%; overflow: visible; }
+.figure rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.figure rect.core { fill: var(--cable); }
+.figure path { fill: none; stroke: #93a5b0; stroke-width: 2; }
+.figure circle { fill: var(--ink); }
+.figure text { fill: var(--ink); font: 500 12px var(--sans); text-anchor: middle; }
+.figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+.load { height: 2.25rem; margin: 0.25rem 0 1rem; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; }
+.load i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+.load.after i { width: 30%; background: var(--cable); }
+
+/* Projects: a request that keeps retrying */
+.pending p { max-width: 56ch; margin-top: 0.35rem; }
+.retry { display: flex; align-items: center; margin-top: 2rem; font: 400 0.8125rem/1.4 var(--mono); }
+.lane { position: relative; flex: 1; height: 0; border-top: 2px dashed #93a5b0; }
+.lane i { position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--cable); }
+.gate { padding: 1rem 1.25rem; border: 1.5px dashed var(--ink); border-radius: 6px; background: #fff; }
+.attempt { min-height: 1.5em; color: var(--muted); font: 400 0.8125rem/1.5 var(--mono); }
+
+/* Skills and education: a route from college to the current job */
+.strongest { font-size: 1.375rem; }
+.strongest strong { background: linear-gradient(transparent 62%, var(--cable) 62%); }
+.route { --gap: 3rem; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: var(--gap); position: relative; margin-top: 2.25rem; padding: 0; list-style: none; }
+.route::before, .route::after { content: ""; position: absolute; top: 10px; height: 4px; }
+.route::before { left: 0; width: calc((100% - 2 * var(--gap)) * 2 / 3.25 + 2 * var(--gap)); background: var(--cable); }
+.route::after { right: 0; width: calc((100% - 2 * var(--gap)) * 1.25 / 3.25); background: repeating-linear-gradient(90deg, #93a5b0 0 8px, transparent 8px 16px); }
+.stop { position: relative; z-index: 1; }
+.stop::before { content: ""; display: block; box-sizing: border-box; width: 24px; height: 24px; margin-bottom: 1rem; border: 4px solid var(--ink); border-radius: 50%; background: var(--steel); }
+.stop.now::before { background: var(--cable); }
+.traveller { position: absolute; z-index: 2; top: 5px; left: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); animation: travel 7s ease-in-out infinite; }
+@keyframes travel {
+  0%, 8% { left: 5px; opacity: 1; }
+  34%, 44% { left: calc((100% - 2 * var(--gap)) / 3.25 + var(--gap) + 5px); }
+  70%, 92% { left: calc((100% - 2 * var(--gap)) * 2 / 3.25 + 2 * var(--gap) + 5px); opacity: 1; }
+  97%, 100% { left: calc((100% - 2 * var(--gap)) * 2 / 3.25 + 2 * var(--gap) + 5px); opacity: 0; }
+}
+.still .traveller { animation: none; left: calc((100% - 2 * var(--gap)) * 2 / 3.25 + 2 * var(--gap) + 5px); }
+.stop h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+.stop .when { color: var(--muted); }
+.stop > p:last-child { margin-top: 1.1rem; }
+.logos { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.logos li { display: grid; justify-items: center; gap: 0.35rem; font-weight: 500; }
+.logos svg, .logo { width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.logos text { fill: currentColor; stroke: none; font-weight: 700; text-anchor: middle; }
+.now .logos { gap: 1rem; }
+.now .logos li { min-width: 9rem; padding: 1rem 1.25rem 0.75rem; border-radius: 12px; background: var(--cable); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+.now .logos svg { width: 4.5rem; height: 4.5rem; stroke-width: 1.3; }
+.logos .found { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
+.grade { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.25rem; }
+.grade .logo { width: 3.25rem; height: 3.25rem; }
+.grade strong { margin-right: 0.15em; font-size: 2.5rem; line-height: 1; letter-spacing: -0.03em; }
+.more { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1.5rem 3rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1.5px solid var(--line); }
+.more > :first-child { grid-column: span 2; }
+.more h3 { font-size: 1.125rem; }
+.certificates { margin: 0.9rem 0 0; padding: 0; list-style: none; }
+.certificates span { color: var(--muted); }
+
+/* Contact */
+.address { display: inline; font-size: clamp(1.375rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.reach { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.contact-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem 3rem; margin-top: 1.5rem; }
+.details { display: grid; padding: 0; list-style: none; }
+.details li { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 1.5px solid var(--line); font-size: 1.125rem; font-weight: 500; }
+.details li::before { width: 1.75rem; height: 1.75rem; margin: 0; }
+.details span { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
+.composer:not([hidden]) { display: flex; flex-direction: column; gap: 0.9rem; }
+.composer { padding: 1.25rem 1.5rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
+.composer h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.composer code { color: var(--muted); font: 400 0.8125rem/1.4 var(--mono); }
+.composer label { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.9375rem; }
+.composer .grow { flex: 1; grid-template-rows: auto 1fr; }
+.composer input, .composer textarea { box-sizing: border-box; width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid var(--muted); border-radius: 6px; background: #fff; color: var(--ink); font: 400 1rem/1.5 var(--sans); }
+.composer textarea { min-height: 7rem; resize: vertical; }
+.submit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.submit output { flex: 1 1 14rem; color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+.submit output.fault { color: var(--fault); }
+
+/* Raw view: the profile as JSON or Markdown */
+.formats { display: flex; gap: 1.5rem; margin-top: 1rem; }
+.formats button { padding: 0.25rem 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: 500 1rem/1.5 var(--sans); cursor: pointer; }
+.formats button[aria-pressed="true"] { border-color: var(--cable); color: var(--ink); }
+.raw {
+  margin-top: 1.5rem; padding: 1.75rem; border-radius: 6px;
+  background: var(--ink); color: #dfe8ec;
+  font: 400 0.8125rem/1.9 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.raw .key { color: var(--cable); }
+
+/* Under the hood: request log and runtime figures */
+.hood { position: fixed; inset: auto 0 0; background: var(--ink); color: #dfe8ec; font: 400 0.75rem/1.6 var(--mono); }
+.hood-inner { max-width: 86rem; margin: 0 auto; padding: 0 1.5rem; }
+.strip { display: flex; align-items: center; gap: 1.5rem; min-height: 3rem; }
+.strip button { padding: 0.5rem 0; border: 0; background: none; color: inherit; font: 500 0.9375rem/1.5 var(--sans); text-decoration: underline; text-decoration-color: var(--cable); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+.strip button:hover { color: var(--cable); }
+.hood :focus-visible { outline-color: var(--cable); }
+#latest { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.panel { padding: 1.25rem 0 0.75rem; }
+.panel ol { min-height: 12.8em; margin-top: 0.75rem; padding: 0; list-style: none; }
+.fault { color: #ff9c8a; }
+
+/* View changes: old content fades out, map nodes travel, then new content fades in */
+#client { view-transition-name: client; }
+#api { view-transition-name: api; }
+.map ul { view-transition-name: routes; }
+.bar { view-transition-name: bar; }
+.hood { view-transition-name: hood; }
+::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+::view-transition-old(root) { animation: 0.12s ease-in both leave; }
+::view-transition-new(root) { animation: 0.25s 0.15s ease-out both arrive; }
+::view-transition-old(client), ::view-transition-old(api), ::view-transition-old(routes),
+::view-transition-old(bar), ::view-transition-old(hood) { display: none; }
+::view-transition-new(client), ::view-transition-new(api), ::view-transition-new(routes),
+::view-transition-new(bar), ::view-transition-new(hood) { animation: none; }
+/* The map exists on one side only when it is not part of both pages. */
+::view-transition-old(*):only-child { display: block; animation: 0.12s ease-in both leave; }
+::view-transition-new(*):only-child { animation: 0.25s 0.15s ease-out both arrive; }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; } }
+
+/* Request form: the methods a section supports, with prefilled inputs */
+.try { margin-top: 2rem; padding-top: 1rem; border-top: 1.5px solid var(--line); }
+.try-methods, .try-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.try-line { gap: 0.5rem 0.75rem; margin-top: 0.6rem; }
+.try button { padding: 0.5rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; color: inherit; font: 400 0.75rem/1.4 var(--mono); cursor: pointer; }
+.try button:hover, .try button[aria-pressed="true"] { background: var(--cable); }
+.try .send { background: var(--ink); color: #fff; }
+.try .send:hover { background: var(--cable); color: var(--ink); }
+.try-path { font: 400 0.8125rem/1.4 var(--mono); }
+.try label { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.875rem; }
+.try input, .try select { width: 9.5rem; padding: 0.4rem 0.5rem; border: 1.5px solid var(--muted); border-radius: 6px; background: #fff; color: var(--ink); font: 400 1rem/1.3 inherit; font-family: inherit; }
+.try output { display: block; min-height: 3em; margin-top: 0.6rem; color: var(--muted); font: 400 0.75rem/1.5 var(--mono); }
+.try output.fault { color: var(--fault); }
+
+/* Page view: one page at a time, starting with a one-screen landing page */
+.back, .foot { display: none; }
+.highlights { padding-top: 1.5rem; }
+.highlights h2 { font-size: 1.375rem; letter-spacing: -0.01em; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 1rem; padding: 0; list-style: none; }
+.tile { min-height: 8.5rem; padding: 1.1rem 1.25rem; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; }
+.tile h3 { font-size: 1.125rem; }
+.tile p { margin-top: 0.4rem; line-height: 1.5; }
+.tile.draft { border-style: dashed; background: none; color: var(--muted); }
+.page-view .section, .page-view .try, .page-view .extra { display: none; }
+.page-view .section.active { display: block; scroll-margin-top: 100vh; } /* A direct link opens at the top, with the menu visible. */
+.page-view:not([data-page="home"]) .intro, .page-view:not([data-page="home"]) .highlights { display: none; }
+.page-view .back { display: block; margin-bottom: 1rem; }
+.page-view:not([data-page="home"]) .foot { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1.5px solid var(--line); font-weight: 500; }
+@media (min-width: 60.01rem) {
+  .api-view #contact.active { display: flex; flex-direction: column; }
+  .api-view .contact-body { flex: 1 0 auto; max-height: 38rem; }
+  .page-view[data-page="home"] .wrap { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 4rem; }
+  .page-view[data-page="home"] main { flex: 1; display: flex; flex-direction: column; }
+  .page-view[data-page="home"] .intro { flex: 2 0 auto; align-content: center; }
+  .page-view[data-page="home"] .highlights { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .page-view[data-page="home"] .tiles { flex: 1 1 0; max-height: 10.5rem; }
+  .page-view .highlights { padding-top: 1rem; }
+  .page-view .tiles { margin-top: 0.75rem; }
+  .page-view .tile { padding-block: 0.85rem; }
+  .page-view .tile p { line-height: 1.4; }
+  .page-view .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; padding: 1.25rem 0 0; }
+  .page-view h1 { font-size: clamp(3rem, 5.4vw, 4.75rem); }
+  .page-view .map { grid-area: 1 / 2 / 4; align-self: center; width: 100%; margin-top: 0; }
+  .page-view .reply { grid-column: 2; margin-top: 0.75rem; }
+}
+
+/* API view: one screen, sections open as responses beside the map */
+.api-view .wrap { display: flex; flex-direction: column; height: 100dvh; padding-bottom: 3.75rem; }
+.api-view #page { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / 23rem minmax(0, 1fr); gap: 0.75rem 3.5rem; }
+.api-view .section, .api-view .highlights, .api-view .lead { display: none; }
+.api-view .strongest { font-size: 1.125rem; }
+.api-view .route { --gap: 1.5rem; margin-top: 1.1rem; }
+.api-view .stop::before { margin-bottom: 0.6rem; }
+.api-view .stop h3 { font-size: 1.25rem; }
+.api-view .logos { gap: 0.6rem 1.1rem; margin-top: 0.8rem; font-size: 0.9375rem; }
+.api-view .logos svg { width: 2rem; height: 2rem; }
+.api-view .now .logos { gap: 0.75rem; }
+.api-view .now .logos li { min-width: 6.5rem; padding: 0.7rem 0.75rem 0.5rem; font-size: 1.375rem; }
+.api-view .now .logos svg { width: 3rem; height: 3rem; }
+.api-view .grade { margin-top: 0.8rem; }
+.api-view .stop > p:last-child { margin-top: 0.7rem; }
+.api-view .more { margin-top: 0.75rem; padding-top: 0.75rem; gap: 1.5rem; }
+.api-view .more .logos { gap: 0.5rem 0.8rem; margin-top: 0.5rem; }
+.api-view .certificates { margin-top: 0.5rem; }
+.api-view .intro { grid-row: 1; padding: 0 0.25rem 0.5rem 0; overflow-y: auto; }
+.api-view h1 { font-size: 2.75rem; }
+.api-view .links { display: none; } /* The /contact route holds the same details. */
+.api-view .map { margin-top: 0.75rem; font-size: 0.75rem; }
+.api-view .node { padding: 0.55rem 0.7rem; }
+.api-view .node[aria-current] { background: var(--ink); color: #fff; }
+.api-view .reply { display: none; }
+.api-view .intro .try { margin-top: 0.75rem; padding-top: 0.6rem; }
+.api-view .section.active { display: block; grid-area: 1 / 2; min-height: 0; padding: 0.5rem 0.25rem 0.5rem 0; overflow-y: auto; }
+.api-view .section-head { margin-bottom: 1rem; }
+.api-view .address { font-size: clamp(1.375rem, 2.3vw, 2.125rem); }
+.api-view h2 { font-size: 2.125rem; }
+.api-view .job + .job { margin-top: 1.25rem; }
+.api-view #experience { font-size: 1rem; line-height: 1.5; }
+/* The API view leaves out the summary, which HEAD returns, and the details shown in the list. */
+.api-view .post .summary, .api-view .post .post-meta { display: none; }
+.api-view .post .back { display: block; margin-bottom: 0.25rem; font-size: 0.9375rem; }
+.api-view .posts li { padding: 1rem 0; }
+.api-view .posts h3 { font-size: 1.375rem; }
+
+@media (max-width: 75rem) {
+  .api-view .contact-body { gap: 1.25rem 1.5rem; margin-top: 1rem; }
+  .api-view .details li { gap: 0.75rem; font-size: 1rem; }
+  .api-view .composer { gap: 0.6rem; padding: 0.9rem 1rem; }
+  .api-view .composer textarea { min-height: 4.75rem; }
+  .links { grid-template: none / max-content; grid-auto-flow: row; gap: 0.4rem; }
+}
+
+@media (max-width: 60rem) {
+  .api-view #page { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 0.75rem; }
+  .api-view .intro { grid-row: 1; overflow: visible; padding: 0; }
+  .api-view .section.active { grid-area: 2 / 1; }
+  .api-view h1 { font-size: 1.5rem; }
+  .api-view .map { margin-top: 0.75rem; font-size: 0.6875rem; }
+  .api-view .map ul { gap: 0.35rem; }
+  .api-view .node { padding: 0.35rem 0.6rem; }
+}
+
+@media (max-width: 44rem) {
+  .contact-body { grid-template-columns: minmax(0, 1fr); }
+  .map { font-size: 0.6875rem; }
+  .menu { gap: 0.65rem; font-size: 0.875rem; }
+  .menu .brand, .menu [data-icon]::before, .switch [data-icon]::before { display: none; }
+  .bar { flex-wrap: wrap; gap: 0.5rem; }
+  .switch button { min-width: 2.9rem; padding: 0.5rem 0.4rem; font-size: 0.875rem; }
+  .reply { font-size: 0.75rem; }
+  .node { padding: 0.6rem; }
+  .strip { gap: 1rem; }
+  #uptime { display: none; }
+  .intro { padding: 1rem 0 0; }
+  .highlights { padding-top: 1rem; }
+  .section { padding: 1rem 0 1.5rem; }
+  .job, .posts li { grid-template-columns: minmax(0, 1fr); }
+  .route, .api-view .route { grid-template-columns: 1fr; gap: 2.25rem; padding-left: 2.5rem; }
+  .route::before { top: 0.75rem; bottom: 0; left: 10px; width: 4px; height: auto; }
+  .route::after, .traveller { display: none; }
+  .stop::before { position: absolute; top: 0.2rem; left: -2.5rem; }
+  .now .logos li { flex: 1; min-width: 0; }
+  .more, .api-view .more { grid-template-columns: 1fr; }
+  .more > :first-child { grid-column: auto; }
+  .raw { padding: 1.1rem; font-size: 0.75rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <nav class="menu" aria-label="Main">
+      <a class="brand" href="#">Bharath V R</a>
+      <a href="#" data-page="home" data-icon="server">Home</a>
+      <a href="#experience" data-page="experience" data-icon="logs">Experience</a>
+      <a href="#skills" data-page="skills" data-icon="chip">Skills</a>
+      <a href="#blog" data-page="blog" data-icon="pen" hidden>Blog</a>
+    </nav>
+    <div class="switch" role="group" aria-label="Developer views" hidden>
+      <button type="button" data-view="api" aria-pressed="false" data-icon="plug">API</button>
+      <button type="button" data-view="raw" aria-pressed="false" data-icon="file">Raw</button>
+    </div>
+  </div>
+
+  <main id="page">
+    <header class="intro">
+      <h1 id="name" tabindex="-1">Bharath V Ramachandran</h1>
+      <p class="lead" id="summary">Backend developer at Zoho Corporation. I build what runs behind the screen: APIs, data and AI agents, mostly in Java and SQL.</p>
+      <p class="links">
+        <a data-icon="mail" href="mailto:bharath.v.ramachandran@gmail.com">bharath.v.ramachandran@gmail.com</a>
+        <span data-icon="region">Region: <span id="location">Tamil Nadu, India</span></span>
+        <a data-icon="linkedin" href="https://linkedin.com/in/bharath-ramachandran" aria-label="bharath-ramachandran on LinkedIn">bharath-ramachandran</a>
+        <a data-icon="x" href="https://x.com/bv_ramachandran" aria-label="@bv_ramachandran on X">@bv_ramachandran</a>
+      </p>
+      <nav class="map" aria-label="Sections">
+        <svg aria-hidden="true"></svg>
+        <span class="node" id="client" aria-hidden="true" data-icon="laptop">You</span>
+        <button type="button" class="node" id="api" data-icon="plug">API</button>
+        <ul>
+          <li><a class="node" href="#experience" data-summary="2 roles, since November 2022" data-icon="logs">/experience</a></li>
+          <li><a class="node" href="#skills" data-summary="mainly Java and SQL" data-icon="chip">/skills</a></li>
+          <li hidden><a class="node" href="#blog" id="blog-route" data-icon="pen">/blog</a></li>
+          <li class="extra"><a class="node" href="#contact" data-summary="email, LinkedIn and X" data-icon="mail">/contact</a></li>
+          <li><a class="node down" href="#projects" data-summary="not deployed yet" data-icon="container">/projects</a></li>
+        </ul>
+      </nav>
+      <p class="reply" id="response"></p>
+    </header>
+
+    <!-- Landing page tiles: add or remove <li> items freely; three to five fit on one row.
+         Remove the "draft" class once a tile has its final text.
+         data-icon selects a name from the icon list in the styles. -->
+    <section class="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Highlights</h2>
+      <ul class="tiles">
+        <li class="tile" data-icon="plug"><h3>AI agent integration</h3><p>Helps product teams add AI agents to their apps with less work.</p></li>
+        <li class="tile" data-icon="globe"><h3>WhatsApp catalog</h3><p>Buyers browse a shop in WhatsApp, then go to checkout directly from WhatsApp.</p></li>
+        <li class="tile" data-icon="database"><h3>Chat history</h3><p>Keeps users' chats private and quick to load.</p></li>
+      </ul>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="section-head"><h2 id="experience-title" tabindex="-1" data-icon="logs">Experience</h2></div>
+      <article class="job">
+        <div>
+          <h3 data-icon="cloud"><span class="role">Member Technical Staff</span>, <span class="company">Zoho Corporation</span></h3>
+          <p class="period">Finance Core Integrations team. Running since May 2024, after joining as a Technical Trainee in February 2024.</p>
+          <ul>
+            <li>Built a reusable Java integration that helps teams add AI agents to Zoho finance apps, with access control and error handling.</li>
+            <li>Built chat history storage and queries in SQL, focused on user privacy and fast loading.</li>
+            <li>Built a reusable WhatsApp catalog integration, live in Zoho Commerce. Shop owners list items in WhatsApp, and buyers go straight from the catalog to checkout.</li>
+            <li>Tested a forecasting and anomaly detection API on finance data, configured it for repeating patterns, and proved it in a POC before it was integrated.</li>
+            <li>Carried out security and privacy audits for the AI agent and WhatsApp catalog features.</li>
+          </ul>
+        </div>
+        <figure class="figure">
+          <svg viewBox="0 0 320 150" role="img" aria-label="Several AI agents connect to Zoho finance apps through one shared integration layer">
+            <path id="agent-1" d="M60 20 C80 20 76 75 96 75"/>
+            <path id="agent-2" d="M60 75 H96"/>
+            <path id="agent-3" d="M60 130 C80 130 76 75 96 75"/>
+            <path id="finance" d="M200 75 H230"/>
+            <circle r="4"><animateMotion dur="1.9s" repeatCount="indefinite"><mpath href="#agent-1"/></animateMotion></circle>
+            <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#agent-2"/></animateMotion></circle>
+            <circle r="4"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#agent-3"/></animateMotion></circle>
+            <circle r="4"><animateMotion dur="0.9s" repeatCount="indefinite"><mpath href="#finance"/></animateMotion></circle>
+            <rect x="1" y="4" width="59" height="32" rx="5"/><text x="30" y="24">Agent</text>
+            <rect x="1" y="59" width="59" height="32" rx="5"/><text x="30" y="79">Agent</text>
+            <rect x="1" y="114" width="59" height="32" rx="5"/><text x="30" y="134">Agent</text>
+            <rect class="core" x="96" y="45" width="104" height="60" rx="5"/><text x="148" y="79">Integration layer</text>
+            <rect x="230" y="55" width="89" height="40" rx="5"/><text x="274" y="79">Finance apps</text>
+          </svg>
+          <figcaption>One integration layer, reused by each new agent.</figcaption>
+        </figure>
+      </article>
+      <article class="job">
+        <div>
+          <h3 data-icon="globe"><span class="role">Full-Stack Development Intern</span>, <span class="company">TravelFika</span></h3>
+          <p class="period">November 2022 to October 2023</p>
+          <ul>
+            <li>Cut database load by up to 70% with native MongoDB pagination.</li>
+            <li>Automated updates to more than 100,000 hotel records in Python, saving 5 to 6 hours a week.</li>
+            <li>Led the HotelBeds REST API integration using Express.js.</li>
+            <li>Built secure backend endpoints connecting ChatGPT to customer-facing chatbots.</li>
+          </ul>
+        </div>
+        <figure class="figure">
+          <p>Database load before</p>
+          <div class="load"><i></i></div>
+          <p>With pagination</p>
+          <div class="load after"><i></i></div>
+          <figcaption>Best case: up to 70% less load.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head"><h2 id="skills-title" tabindex="-1" data-icon="chip">Skills and education</h2></div>
+      <p class="strongest"><strong>Java and SQL</strong> handle most of my workload at Zoho.</p>
+      <ol class="route">
+        <li class="stop">
+          <h3 id="college">Government College of Engineering</h3>
+          <p class="when" id="degree">B.Tech in Information Technology</p>
+          <p class="grade"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 9L12 4l10.5 5L12 14zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22.5 9v6"/></svg><span><strong id="cgpa">8.80</strong> CGPA</span></p>
+          <p>Data structures, algorithms and object-oriented programming.</p>
+        </li>
+        <li class="stop" data-skills="TravelFika">
+          <h3>TravelFika</h3>
+          <p class="when">November 2022 to October 2023</p>
+          <ul class="logos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8H6a3.5 3.5 0 0 0-3.5 3.5V13A3.5 3.5 0 0 0 6 16.5h2V15a3 3 0 0 1 3-3h2a3 3 0 0 0 3-3V5.5a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3V8M10.7 5.3v.01"/><path transform="rotate(180 12 12)" d="M12 8H6a3.5 3.5 0 0 0-3.5 3.5V13A3.5 3.5 0 0 0 6 16.5h2V15a3 3 0 0 1 3-3h2a3 3 0 0 0 3-3V5.5a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3V8M10.7 5.3v.01"/></svg>Python</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><text x="12" y="15" font-size="8">JS</text></svg>Node.js</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" font-size="17" style="font-weight: 400">ex</text></svg>Express.js</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 4.5 5.5 7.5 5.5 11 0 3.5-2.5 5.7-5.5 7-3-1.3-5.5-3.5-5.5-7C6.5 9.5 8 6.5 12 2zM12 9v13"/></svg>MongoDB</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5H7a2.5 2.5 0 0 0-2.5 2.5V9.5A2.5 2.5 0 0 1 2.5 12 2.5 2.5 0 0 1 4.5 14.5V18A2.5 2.5 0 0 0 7 20.5h1M16 3.5h1A2.5 2.5 0 0 1 19.5 6v3.5A2.5 2.5 0 0 0 21.5 12 2.5 2.5 0 0 0 19.5 14.5V18A2.5 2.5 0 0 1 17 20.5h-1M8.5 12v.01M12 12v.01M15.5 12v.01"/></svg>REST APIs</li>
+          </ul>
+          <p>Booking APIs, chatbots, and automatic updates to 100,000+ hotel records.</p>
+        </li>
+        <li class="stop now" data-skills="Zoho">
+          <h3>Zoho Corporation</h3>
+          <p class="when">Running since February 2024</p>
+          <ul class="logos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M4 22h13M9 7.5c-1.5-2 1.5-3 0-5.5M12.5 7.5c-1.5-2 1.5-3 0-5.5"/></svg>Java</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7.5" ry="2.8"/><path d="M4.5 5v14c0 1.5 3.3 2.8 7.5 2.8s7.500-1.3 7.500-2.8V5M4.5 12c0 1.5 3.3 2.8 7.5 2.8s7.500-1.3 7.500-2.800"/></svg>SQL</li>
+          </ul>
+          <p>AI agent integration for Zoho finance apps and WhatsApp catalog for Zoho Commerce.</p>
+        </li>
+        <li class="traveller" aria-hidden="true"></li>
+      </ol>
+      <div class="more">
+        <div data-skills="Also">
+          <h3>Also installed</h3>
+          <ul class="logos">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><text x="14" y="18.5" font-size="9">JS</text></svg>JavaScript</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.3" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>React</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 3.2-1.4 12L12 22l-7.6-4.8L3 5.2zM8 16l4-9.5L16 16M9.5 13h5"/></svg>Angular</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5h7M10 2.5V9L4.5 19a1.7 1.7 0 0 0 1.5 2.5h12a1.7 1.7 0 0 0 1.5-2.5L14 9V2.5M7 15h10"/></svg>Flask</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M13 5.5l-5 7.5h4l-1 5.5 5-7.5h-4z" fill="currentColor"/></svg>FastAPI</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><text x="12" y="14.6" font-size="7">C++</text></svg>C++</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="5" r="2.3"/><circle cx="6.5" cy="19" r="2.3"/><circle cx="17.5" cy="8" r="2.3"/><path d="M6.5 7.3v9.4M17.5 10.3c0 3.7-11 2.2-11 6.4"/></svg>Version control</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certificates</h3>
+          <ul class="certificates">
+            <li>Programming in Java <span>IIT Kharagpur</span></li>
+            <li>Responsive Web Design <span>freeCodeCamp</span></li>
+            <li>Full Stack Development <span>GUVI</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blog" aria-labelledby="blog-title" hidden>
+      <div class="section-head"><h2 id="blog-title" tabindex="-1" data-icon="pen">Blog</h2></div>
+      <ul class="posts"></ul>
+    </section>
+
+    <!-- Blog posts. To add one, copy this block below and change its contents:
+
+         <article class="section post" id="short-name" data-published="2027-02-15" data-topics="Java, SQL">
+           <div class="section-head"><h2>Title</h2></div>
+           <p class="summary">One sentence that says what the reader gets.</p>
+           <div class="post-body">
+             <p>Text, with <h3>, <ul>, <pre><code> and <img> as needed.</p>
+           </div>
+         </article>
+
+         The id becomes the address. The list, date, reading time, API route and Raw entry
+         are generated from the block, newest first. The blog stays hidden while there are no posts. -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-head"><h2 id="contact-title" tabindex="-1" data-icon="mail">Contact</h2></div>
+      <p class="reach">
+        <a class="address" id="email" href="mailto:bharath.v.ramachandran@gmail.com">bharath.v.ramachandran<wbr>@gmail.com</a>
+        <button type="button" id="copy" hidden data-icon="copy">Copy email</button>
+      </p>
+      <div class="contact-body">
+        <ul class="details">
+          <li data-icon="linkedin"><div><span>LinkedIn</span><a id="linkedin" href="https://linkedin.com/in/bharath-ramachandran">bharath-ramachandran</a></div></li>
+          <li data-icon="x"><div><span>X</span><a id="x" href="https://x.com/bv_ramachandran">@bv_ramachandran</a></div></li>
+          <li data-icon="region"><div><span>Region</span>Tamil Nadu, India</div></li>
+        </ul>
+        <form class="composer" id="composer" novalidate hidden>
+          <h3>Write to me <code>POST /messages</code></h3>
+          <label>Subject <input name="subject" autocomplete="off" value="Hello Bharath"></label>
+          <label class="grow">Message <textarea name="message" rows="5">I saw your portfolio and would like to talk.</textarea></label>
+          <div class="submit"><button data-icon="mail">Open in email app</button><output>Nothing is sent until you send it from your email app.</output></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head"><h2 id="projects-title" tabindex="-1" data-icon="container">Projects</h2></div>
+      <div class="pending">
+        <h3>Not deployed yet</h3>
+        <p>Until something is live here, my experience is the best place to see what I have built.</p>
+        <div class="retry" aria-hidden="true"><span class="node">You</span><span class="lane"><i></i></span><span class="gate">/projects</span></div>
+        <p class="attempt" aria-hidden="true"></p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Bharath V Ramachandran</span>
+      <a data-icon="mail" href="mailto:bharath.v.ramachandran@gmail.com">bharath.v.ramachandran@gmail.com</a>
+      <a data-icon="linkedin" href="https://linkedin.com/in/bharath-ramachandran" aria-label="bharath-ramachandran on LinkedIn">bharath-ramachandran</a>
+      <a data-icon="x" href="https://x.com/bv_ramachandran" aria-label="@bv_ramachandran on X">@bv_ramachandran</a>
+    </footer>
+  </main>
+
+  <div id="raw" hidden>
+    <div class="formats" role="group" aria-label="Format">
+      <button type="button" data-format="json" aria-pressed="true" data-icon="braces">JSON</button>
+      <button type="button" data-format="md" aria-pressed="false" data-icon="file">Markdown</button>
+    </div>
+    <pre class="raw" id="source" tabindex="0" aria-label="Profile source"></pre>
+  </div>
+</div>
+
+<aside class="hood" aria-label="Under the hood" hidden>
+  <div class="hood-inner">
+    <div class="panel" id="panel" hidden>
+      <p id="figures"></p>
+      <ol id="log"></ol>
+    </div>
+    <div class="strip">
+      <button type="button" id="open-hood" aria-expanded="false" aria-controls="panel" data-icon="pulse">Under the hood</button>
+      <span id="latest"></span>
+      <span id="uptime"></span>
+      <button type="button" id="motion" aria-label="Pause motion" data-icon="pause">Pause</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+// Blog: the list and each post's date, reading time and back link are generated from the post markup.
+const WORDS_PER_MINUTE = 200;
+const posts = [...document.querySelectorAll('.post')]
+  .sort((a, b) => b.dataset.published.localeCompare(a.dataset.published));
+
+const publishedOn = post => new Date(post.dataset.published)
+  .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+function createElement(tag, properties, ...children) {
+  const element = Object.assign(document.createElement(tag), properties);
+  element.append(...children);
+  return element;
+}
+
+posts.forEach(post => {
+  const heading = post.querySelector('h2');
+  const words = post.querySelector('.post-body').textContent.trim().split(/\s+/).length;
+  const details = `${Math.max(1, Math.round(words / WORDS_PER_MINUTE))} min read, ${post.dataset.topics}`;
+  heading.id = `${post.id}-title`;
+  heading.tabIndex = -1;
+  post.setAttribute('aria-labelledby', heading.id);
+
+  const back = createElement('a', { href: '#blog', textContent: 'All posts' });
+  back.dataset.icon = 'back';
+  post.prepend(createElement('p', { className: 'back' }, back));
+  post.querySelector('.section-head').append(
+    createElement('p', { className: 'post-meta', textContent: `${publishedOn(post)}, ${details}` }));
+
+  document.querySelector('.posts').append(createElement('li', {},
+    createElement('time', { dateTime: post.dataset.published, textContent: publishedOn(post) }),
+    createElement('div', {},
+      createElement('h3', {}, createElement('a', { href: `#${post.id}`, textContent: heading.textContent })),
+      createElement('p', { textContent: post.querySelector('.summary').textContent }),
+      createElement('p', { className: 'post-meta', textContent: details }))));
+});
+
+// The blog is part of the site only when it has posts.
+const blogRoute = document.querySelector('#blog-route');
+[document.querySelector('#blog'), document.querySelector('[data-page="blog"]'), blogRoute.parentElement].forEach(element => {
+  if (posts.length) element.hidden = false;
+  else element.remove();
+});
+if (posts.length) {
+  blogRoute.dataset.summary =
+    `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}, latest on ${publishedOn(posts[0])}`;
+}
+
+// The Raw view is derived from the page markup, which remains the single source of content.
+const text = (selector, root = document) => root.querySelector(selector).textContent.trim();
+
+// The logos contain letters of their own, so only the text after the logo is the name.
+const skillName = item => item.lastChild.textContent.trim();
+
+function buildProfile() {
+  return {
+    name: text('#name'),
+    summary: text('#summary'),
+    location: text('#location'),
+    experience: [...document.querySelectorAll('.job')].map(job => ({
+      role: text('.role', job),
+      company: text('.company', job),
+      period: text('.period', job),
+      highlights: [...job.querySelectorAll('li')].map(item => item.textContent.trim())
+    })),
+    skills: Object.fromEntries([...document.querySelectorAll('[data-skills]')].map(group =>
+      [group.dataset.skills, [...group.querySelectorAll('.logos li')].map(skillName)])),
+    education: {
+      degree: text('#degree'),
+      college: text('#college'),
+      CGPA: text('#cgpa'),
+      certificates: [...document.querySelectorAll('.certificates li')].map(item =>
+        `${item.firstChild.textContent.trim()} (${text('span', item)})`)
+    },
+    ...(posts.length && {
+      blog: posts.map(post => ({
+        title: text('h2', post),
+        published: post.dataset.published,
+        topics: post.dataset.topics,
+        summary: text('.summary', post),
+        link: `${location.href.split(/[?#]/)[0]}#${post.id}`
+      }))
+    }),
+    contact: { email: text('#email'), linkedin: document.querySelector('#linkedin').href, x: document.querySelector('#x').href },
+    projects: { status: 503, message: text('.pending h3') }
+  };
+}
+
+function buildMarkdown() {
+  const profile = buildProfile();
+  const list = items => items.map(item => `- ${item}`).join('\n');
+  const title = name => name[0].toUpperCase() + name.slice(1);
+  return [
+    `# ${profile.name}`,
+    profile.summary,
+    list([profile.location, profile.contact.email, profile.contact.linkedin, profile.contact.x]),
+    '## Experience',
+    ...profile.experience.flatMap(({ role, company, period, highlights }) =>
+      [`### ${role}, ${company}`, period, list(highlights)]),
+    '## Skills',
+    list(Object.entries(profile.skills).map(([group, items]) => `**${title(group)}:** ${items.join(', ')}`)),
+    '## Education',
+    list(Object.entries(profile.education).map(([term, value]) => `**${title(term)}:** ${[value].flat().join(', ')}`)),
+    ...(profile.blog ? ['## Blog', list(profile.blog.map(({ title: name, published, summary, link }) =>
+      `[${name}](${link}), ${published}: ${summary}`))] : []),
+    '## Projects',
+    profile.projects.message
+  ].join('\n\n');
+}
+
+// Each pattern captures the parts to highlight: JSON keys, or Markdown headings.
+const FORMATS = {
+  json: { build: () => JSON.stringify(buildProfile(), null, 2), highlight: /("[^"\n]+"(?=: ))/ },
+  md: { build: buildMarkdown, highlight: /(^#+ .*$)/m }
+};
+let format = 'json';
+
+function renderRaw() {
+  const { build, highlight } = FORMATS[format];
+  document.querySelector('#source').replaceChildren(...build().split(highlight).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const key = document.createElement('span');
+    key.className = 'key';
+    key.textContent = part;
+    return key;
+  }));
+  document.querySelectorAll('.formats button').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.format === format)));
+}
+
+const page = document.querySelector('#page');
+const raw = document.querySelector('#raw');
+const buttons = document.querySelectorAll('.switch button');
+
+// Each view and page has its own address, so links and the Back button work.
+const PAGES = ['home', ...[...document.querySelectorAll('.section')].map(section => section.id)];
+const isPost = id => posts.some(post => post.id === id);
+const pathOf = id => id === 'home' ? '/' : isPost(id) ? `/blog/${id}` : `/${id}`;
+
+function readLocation() {
+  const query = new URLSearchParams(location.search);
+  const view = ['api', 'raw'].includes(query.get('view')) ? query.get('view') : 'page';
+  const id = location.hash.slice(1);
+  if (view === 'raw') format = query.get('format') === 'md' ? 'md' : 'json';
+  return [view, PAGES.includes(id) ? id : 'home'];
+}
+
+function setView(view, id = 'home') {
+  destination = null;
+  packets.forEach(({ dot }) => dot.remove());
+  packets.clear();
+  if (view === 'raw') renderRaw();
+  page.hidden = view === 'raw';
+  raw.hidden = view !== 'raw';
+  document.body.classList.toggle('page-view', view === 'page');
+  setApiView(view === 'api');
+  if (view === 'page') openPage(id);
+  const current = isPost(id) ? 'blog' : id;
+  document.querySelectorAll('.menu [data-page]').forEach(link => {
+    if (view === 'page' && link.dataset.page === current) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+  document.querySelector('.switch').dataset.selected = view;
+  layCables();
+}
+
+function openPage(id) {
+  const section = document.querySelector(`#${id}`);
+  document.body.dataset.page = id;
+  activate(section);
+  if (section) deliver(section, false);
+  scrollTo(0, 0);
+}
+
+let viewTransition = null;
+
+// Animates the change where the browser supports it and motion is not paused.
+function changeView(view, id) {
+  record(view === 'raw' ? `/profile.${format}` : view === 'api' ? pathOf(landing.id) : pathOf(id));
+  const apply = () => {
+    setView(view, id);
+    if (view === 'page') document.querySelector(id === 'home' ? '#name' : `#${id} h2`).focus({ preventScroll: true });
+  };
+  if (paused || !document.startViewTransition) {
+    apply();
+    return;
+  }
+  const transition = document.startViewTransition(apply);
+  transition.ready.catch(() => {}); // Rejects when a newer change replaces this one.
+  viewTransition = transition;
+  transition.finished.finally(() => { if (viewTransition === transition) viewTransition = null; });
+}
+
+function goTo(view, id = 'home') {
+  const url = new URL(location.href);
+  url.search = view === 'page' ? '' : view === 'raw' ? `?view=raw&format=${format}` : '?view=api';
+  url.hash = view === 'page' && id !== 'home' ? id : '';
+  if (url.href !== location.href) history.pushState(null, '', url);
+  changeView(view, id);
+}
+addEventListener('popstate', () => changeView(...readLocation()));
+
+document.addEventListener('click', event => {
+  const link = event.target.closest?.('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  if (apiView && link.closest('.section')) openSection(document.querySelector(link.hash));
+  else goTo('page', link.hash.slice(1) || 'home');
+});
+
+// Browsers do not deliver clicks to elements that are part of a running transition.
+// This handler forwards such clicks to the control at the same position in the top bar.
+document.addEventListener('click', event => {
+  if (!viewTransition || event.target !== document.documentElement) return;
+  [...document.querySelectorAll('.bar a, .bar button')].find(control => {
+    const { left, right, top, bottom } = control.getBoundingClientRect();
+    return event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom;
+  })?.click();
+});
+
+buttons.forEach(button => button.addEventListener('click', () =>
+  goTo(button.getAttribute('aria-pressed') === 'true' ? 'page' : button.dataset.view)));
+
+document.querySelectorAll('.formats button').forEach(button => button.addEventListener('click', () => {
+  format = button.dataset.format;
+  goTo('raw');
+}));
+
+document.querySelector('.switch').hidden = false;
+
+// Request log: one entry for each view or section the visitor opens.
+const LOG_LIMIT = 8;
+const log = document.querySelector('#log');
+const latest = document.querySelector('#latest');
+let requestCount = 0;
+
+const STATUS_TEXT = { 200: 'OK', 202: 'Accepted', 204: 'No Content', 400: 'Bad Request', 404: 'Not Found', 503: 'Service Unavailable' };
+
+function routeStatus(path) {
+  return path === '/projects' ? 503 : 200;
+}
+
+function record(path, method = 'GET', status = routeStatus(path)) {
+  const failed = status >= 400;
+  const line = `${method} ${path} ${status} ${STATUS_TEXT[status]}`;
+  const entry = document.createElement('li');
+  entry.textContent = `${new Date().toLocaleTimeString([], { hour12: false })}  ${line}`;
+  entry.classList.toggle('fault', failed);
+  log.append(entry);
+  if (log.children.length > LOG_LIMIT) log.firstElementChild.remove();
+  latest.textContent = line;
+  latest.classList.toggle('fault', failed);
+  requestCount += 1;
+  showFigures();
+}
+
+function showFigures() {
+  const seconds = Math.floor(performance.now() / 1000);
+  const uptime = `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, '0')}s`;
+  const ready = Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? 0);
+  document.querySelector('#uptime').textContent = `up ${uptime}`;
+  document.querySelector('#figures').textContent =
+    `Your visit: ${requestCount} requests, up ${uptime}${ready ? `, page ready in ${ready} ms` : ''}`;
+}
+
+// System map: cables are measured from the rendered nodes, and packets travel along them.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const PACKET_SPEED = 240;   // pixels per second
+const SEND_INTERVAL = 0.9;  // seconds between background packets
+const map = document.querySelector('.map');
+const canvas = map.querySelector('svg');
+const client = document.querySelector('#client');
+const api = document.querySelector('#api');
+const services = [...map.querySelectorAll('a')];
+
+function addCable(from, to) {
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.classList.toggle('down', to.classList.contains('down'));
+  canvas.append(path);
+  return { from, to, path };
+}
+const trunk = addCable(client, api);
+const branches = services.map(service => addCable(api, service));
+
+function layCables() {
+  const origin = map.getBoundingClientRect();
+  if (!origin.width) return;
+  [trunk, ...branches].forEach(({ from, to, path }) => {
+    path.style.display = to.offsetParent ? '' : 'none';
+    if (!to.offsetParent) return;
+    const a = from.getBoundingClientRect();
+    const b = to.getBoundingClientRect();
+    const x1 = a.right - origin.left, y1 = a.top + a.height / 2 - origin.top;
+    const x2 = b.left - origin.left, y2 = b.top + b.height / 2 - origin.top;
+    const middle = (x1 + x2) / 2;
+    path.setAttribute('d', `M${x1} ${y1} C${middle} ${y1} ${middle} ${y2} ${x2} ${y2}`);
+  });
+}
+const main = document.querySelector('#page');
+const sections = [...document.querySelectorAll('.section')];
+
+const resizeObserver = new ResizeObserver(layCables);
+resizeObserver.observe(map);
+resizeObserver.observe(main);
+document.fonts.ready.then(layCables);
+
+// HEAD returns a route's summary without its content; OPTIONS lists what the page supports.
+const response = document.querySelector('#response');
+const RESPONSE_HINT = matchMedia('(hover: hover)').matches
+  ? 'Point at a route for its summary, or select API to send requests.'
+  : 'Select API to send requests.';
+response.textContent = RESPONSE_HINT;
+
+services.forEach(service => {
+  const path = service.hash.replace('#', '/');
+  let requested = false;
+  const head = () => {
+    reply(`HEAD ${path} ${routeStatus(path)}: ${service.dataset.summary}`);
+    if (!requested) record(path, 'HEAD');
+    requested = true;
+  };
+  const clear = () => { if (!apiView) reply(RESPONSE_HINT); };
+  service.addEventListener('pointerenter', head); // On touch screens this precedes the tap's GET.
+  service.addEventListener('pointerleave', clear);
+  service.addEventListener('focus', () => { if (service.matches(':focus-visible')) head(); });
+  service.addEventListener('blur', clear);
+});
+
+api.addEventListener('click', () => {
+  if (apiView) sendOptions();
+  else goTo('api');
+});
+
+const packets = new Set();
+
+function send(branch) {
+  const dot = document.createElementNS(SVG_NS, 'circle');
+  dot.setAttribute('r', 5);
+  canvas.append(dot);
+  packets.add({
+    dot, branch, leg: 0, travelled: 0,
+    route: [[trunk, false], [branch, false], [branch, true], [trunk, true]]
+  });
+}
+
+function advance(packet, distance) {
+  packet.travelled += distance;
+  let [cable, reverse] = packet.route[packet.leg];
+  let length = cable.path.getTotalLength();
+  if (packet.travelled >= length) {
+    packet.travelled = 0;
+    packet.leg += 1;
+    if (packet.leg === packet.route.length) {
+      packet.dot.remove();
+      packets.delete(packet);
+      return;
+    }
+    if (packet.leg === 2) {
+      const service = packet.branch.to;
+      packet.dot.classList.add(service.classList.contains('down') ? 'failed' : 'response');
+      service.classList.add('hit');
+      setTimeout(() => service.classList.remove('hit'), 200);
+    }
+    [cable, reverse] = packet.route[packet.leg];
+    length = cable.path.getTotalLength();
+  }
+  const point = cable.path.getPointAtLength(reverse ? length - packet.travelled : packet.travelled);
+  packet.dot.setAttribute('cx', point.x);
+  packet.dot.setAttribute('cy', point.y);
+}
+
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mapVisible = false;
+let frame = 0;
+let previous = 0;
+let sinceSend = SEND_INTERVAL;
+let ambientBranch = 0;
+
+function tick(now) {
+  const elapsed = Math.min((now - previous) / 1000, 0.25);
+  previous = now;
+  sinceSend += elapsed;
+  if (sinceSend >= SEND_INTERVAL) {
+    sinceSend = 0;
+    const shown = branches.filter(({ to }) => to.offsetParent && !to.classList.contains('down'));
+    send(shown[ambientBranch % shown.length]);
+    ambientBranch = (ambientBranch + 1) % shown.length;
+  }
+  packets.forEach(packet => advance(packet, PACKET_SPEED * elapsed));
+  frame = requestAnimationFrame(tick);
+}
+
+function updateMotion() {
+  cancelAnimationFrame(frame);
+  if (!paused && mapVisible) {
+    previous = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  document.body.classList.toggle('still', paused);
+  document.querySelectorAll('.figure svg').forEach(svg => paused ? svg.pauseAnimations() : svg.unpauseAnimations());
+  if (paused) sections.forEach(section => section.classList.remove('streaming'));
+  const control = document.querySelector('#motion');
+  control.textContent = paused ? 'Play' : 'Pause';
+  control.setAttribute('aria-label', `${control.textContent} motion`);
+}
+
+new IntersectionObserver(([entry]) => {
+  mapVisible = entry.isIntersecting;
+  updateMotion();
+}).observe(map);
+
+// Section delivery: in the API view, content streams in when a section is requested.
+const PIECES = '.section-head, .posts li, .post-body > *, .job h3, .period, .job li, .figure, .pending > *, .strongest, .stop, .more, .reach, .details li, .composer';
+let destination = null;
+
+sections.forEach(section => {
+  const status = document.createElement('span');
+  status.className = 'status';
+  status.setAttribute('aria-hidden', 'true');
+  section.querySelector('.section-head').append(status);
+  section.querySelectorAll(PIECES).forEach((piece, index) => {
+    piece.classList.add('piece');
+    piece.style.setProperty('--i', index);
+  });
+});
+
+function deliver(section, stream) {
+  const failed = section.id === 'projects';
+  const status = section.querySelector('.status');
+  status.textContent = `GET ${pathOf(section.id)} ${failed ? '503' : '200 OK'}`;
+  status.classList.toggle('failed', failed);
+  section.classList.remove('streaming');
+  if (stream && !paused) {
+    void section.offsetWidth; // Restarts the animation when the section is requested again.
+    section.classList.add('streaming');
+  }
+}
+
+// Map navigation: an express packet reaches the route first, then the section opens.
+const EXPRESS_SPEED = 1500; // pixels per second
+
+function animate(duration, step) {
+  return new Promise(resolve => {
+    const start = performance.now();
+    requestAnimationFrame(function next(now) {
+      const progress = Math.min(Math.max((now - start) / duration, 0), 1);
+      if (step(progress) === false || progress === 1) resolve();
+      else requestAnimationFrame(next);
+    });
+  });
+}
+
+async function express(branch) {
+  const dot = document.createElementNS(SVG_NS, 'circle');
+  dot.setAttribute('r', 9);
+  canvas.append(dot);
+  for (const { path } of [trunk, branch]) {
+    const length = path.getTotalLength();
+    await animate(length / EXPRESS_SPEED * 1000, progress => {
+      const point = path.getPointAtLength(length * progress);
+      dot.setAttribute('cx', point.x);
+      dot.setAttribute('cy', point.y);
+    });
+  }
+  dot.remove();
+  branch.to.classList.add('hit');
+  setTimeout(() => branch.to.classList.remove('hit'), 500);
+}
+
+async function navigate(branch) {
+  const section = document.querySelector(branch.to.hash);
+  destination = section;
+  if (!paused) await express(branch);
+  if (destination !== section) return; // Another page or view was opened in the meantime.
+  destination = null;
+  if (apiView) openSection(section);
+  else goTo('page', section.id);
+}
+
+branches.forEach(branch => branch.to.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  if (!destination) navigate(branch);
+}));
+
+// API view: one section at a time, opened by a request instead of scrolling.
+const landing = document.querySelector('#experience'); // Opened first in the API view.
+let apiView = false;
+
+function activate(panel) {
+  sections.forEach(other => other.classList.toggle('active', other === panel));
+  services.forEach(service => {
+    if (service.hash === `#${isPost(panel?.id) ? 'blog' : panel?.id}`) service.setAttribute('aria-current', 'true');
+    else service.removeAttribute('aria-current');
+  });
+  placeForms();
+  if (panel) panel.scrollTop = 0;
+}
+
+function openSection(section) {
+  activate(section);
+  deliver(section, true);
+  const path = pathOf(section.id);
+  record(path);
+  reply(`GET ${path} ${routeStatus(path)} ${STATUS_TEXT[routeStatus(path)]}`);
+  section.querySelector('h2').focus({ preventScroll: true });
+}
+
+function sendOptions() {
+  record('*', 'OPTIONS', 204);
+  reply('204 No Content. Allow: GET, HEAD, OPTIONS, QUERY, POST, PATCH');
+}
+
+function setApiView(enabled) {
+  if (enabled === apiView) return;
+  apiView = enabled;
+  document.body.classList.toggle('api-view', enabled);
+  if (enabled) {
+    activate(landing);
+    deliver(landing, true);
+    reply('Select a route on the map, or send this request.');
+  }
+  document.querySelectorAll('.found').forEach(item => item.classList.remove('found'));
+  scrollTo(0, 0);
+  layCables();
+}
+
+// Request forms: each section offers the methods it supports, with prefilled inputs.
+// A handler returns [status, message]; "logged" marks actions that record their own request.
+const logged = true;
+
+function routeRequests(id) {
+  const path = pathOf(id);
+  const section = document.querySelector(`#${id}`);
+  const summary = isPost(id)
+    ? text('.summary', section).replace(/\.$/, '')
+    : services.find(service => service.hash === `#${id}`).dataset.summary;
+  return [
+    { method: 'GET', path, send: () => {
+      deliver(section, true);
+      return [routeStatus(path), id === 'projects' ? 'Not deployed yet.' : 'Section loaded again.'];
+    } },
+    { method: 'HEAD', path, send: () => [routeStatus(path), `Summary only: ${summary}.`] },
+    { method: 'OPTIONS', path, send: () =>
+      [204, `Allow: ${REQUESTS[id].filter(request => request.path === path).map(({ method }) => method).join(', ')}`] }
+  ];
+}
+
+const REQUESTS = {
+  ...(posts.length && {
+    blog: [
+      { method: 'QUERY', path: '/blog', fields: { contains: 'agent' }, send: ({ contains }) => {
+        if (!contains) return [400, 'Enter a word to look for.'];
+        const matches = posts.filter(post =>
+          `${post.textContent} ${post.dataset.topics}`.toLowerCase().includes(contains.toLowerCase()));
+        return [200, `${matches.length} found${matches.length ? `: ${matches.map(post => text('h2', post)).join('; ')}` : ''}.`];
+      } },
+      { method: 'GET', path: '/blog', fields: { post: [...posts.map(post => post.id), 'all'] }, send: ({ post }) => {
+        openSection(document.querySelector(post === 'all' ? '#blog' : `#${post}`));
+        return [200, post === 'all' ? 'List loaded again.' : 'Post opened.', logged];
+      } },
+      ...routeRequests('blog').filter(({ method }) => method !== 'GET')
+    ]
+  }),
+  experience: [
+    { method: 'QUERY', path: '/experience', fields: { contains: 'MongoDB' }, send: ({ contains }) => {
+      if (!contains) return [400, 'Enter a word to look for.'];
+      const bullets = [...document.querySelectorAll('.job')].flatMap(job =>
+        [...job.querySelectorAll('li')].map(item => ({ company: text('.company', job), line: item.textContent.trim() })));
+      const matches = bullets.filter(({ line }) => line.toLowerCase().includes(contains.toLowerCase()));
+      if (!matches.length) return [200, `0 results for "${contains}".`];
+      return [200, `${matches.length} found. ${matches[0].company}: ${matches[0].line}`];
+    } },
+    ...routeRequests('experience')
+  ],
+  projects: routeRequests('projects'),
+  skills: [
+    { method: 'QUERY', path: '/skills', fields: { skill: 'Java' }, send: ({ skill }) => {
+      if (!skill.trim()) return [400, 'Enter a skill.'];
+      const items = [...document.querySelectorAll('.logos li')];
+      const match = items.find(item => skillName(item).toLowerCase() === skill.trim().toLowerCase());
+      items.forEach(item => item.classList.toggle('found', item === match));
+      if (!match) return [404, `${skill} is not in my skills list.`];
+      const { skills } = match.closest('[data-skills]').dataset;
+      return [200, `${skillName(match)}: ${skills === 'Also' ? 'also installed.' : `used at ${skills}.`}`];
+    } },
+    ...routeRequests('skills')
+  ],
+  contact: routeRequests('contact')
+};
+
+// A post without requests of its own supports the standard ones.
+posts.forEach(post => { REQUESTS[post.id] ??= routeRequests(post.id); });
+
+function createField([name, value]) {
+  const label = document.createElement('label');
+  const field = document.createElement(Array.isArray(value) ? 'select' : 'input');
+  field.name = name;
+  if (Array.isArray(value)) field.append(...value.map(option => new Option(option)));
+  else Object.assign(field, { value, maxLength: 80, autocomplete: 'off' });
+  label.append(name, field);
+  return label;
+}
+
+function createForm(id) {
+  const form = document.createElement('form');
+  form.className = 'try';
+  form.noValidate = true;
+  form.setAttribute('aria-label', 'Send a request');
+  form.innerHTML = '<div class="try-methods"></div><div class="try-line"></div><output></output>';
+  const [methods, line, output] = form.children;
+  let current;
+
+  const choose = request => {
+    current = request;
+    [...methods.children].forEach((button, index) =>
+      button.setAttribute('aria-pressed', String(REQUESTS[id][index] === request)));
+    const path = document.createElement('span');
+    path.className = 'try-path';
+    path.textContent = request.path;
+    const send = document.createElement('button');
+    send.className = 'send';
+    send.textContent = `Send ${request.method}`;
+    line.replaceChildren(path, ...Object.entries(request.fields ?? {}).map(createField), send);
+    output.textContent = '';
+  };
+
+  methods.append(...REQUESTS[id].map(request => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = request.method;
+    button.addEventListener('click', () => choose(request));
+    return button;
+  }));
+  choose(REQUESTS[id][0]);
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, value.trim()]));
+    const [status, message, isLogged] = current.send(values);
+    if (!isLogged) record(current.path, current.method, status);
+    output.textContent = `${status} ${STATUS_TEXT[status]}. ${message}`;
+    output.classList.toggle('fault', status >= 400);
+    line.querySelector('.send').focus({ preventScroll: true });
+  });
+  return form;
+}
+
+// On wide screens the API view shows the open section's form under the map.
+const wideScreen = matchMedia('(min-width: 60.01rem)');
+const forms = new Map(sections.map(panel => [panel, createForm(panel.id)]));
+
+function placeForms() {
+  forms.forEach((form, panel) => {
+    const target = apiView && wideScreen.matches && panel.classList.contains('active')
+      ? document.querySelector('.intro') : panel;
+    if (form.parentElement !== target) target.append(form);
+  });
+}
+forms.forEach(form => form.classList.add('piece'));
+placeForms();
+wideScreen.addEventListener('change', placeForms);
+
+function reply(message) {
+  if (!apiView) {
+    response.textContent = message;
+    return;
+  }
+  const output = forms.get([...forms.keys()].find(panel => panel.classList.contains('active'))).querySelector('output');
+  output.textContent = message;
+  output.classList.remove('fault');
+}
+
+// Projects: retries with exponential backoff while the section is on screen.
+const MAX_BACKOFF = 16;
+const lane = document.querySelector('.lane');
+const attemptText = document.querySelector('.attempt');
+let attempt = 0;
+let wait = 0;
+
+function retry() {
+  if (paused || !lane.offsetParent) return;
+  if (wait > 0) {
+    attemptText.textContent = `Attempt ${attempt} returned 503. Retrying in ${wait} s.`;
+    wait -= 1;
+    return;
+  }
+  attempt += 1;
+  wait = Math.min(2 ** attempt, MAX_BACKOFF);
+  attemptText.textContent = `Attempt ${attempt} sent.`;
+  const end = `${lane.clientWidth - 14}px`;
+  lane.firstElementChild.animate([
+    { transform: 'translateX(0)', easing: 'ease-in' },
+    { transform: `translateX(${end})`, background: '#ffc61a', offset: 0.5, easing: 'ease-out' },
+    { transform: `translateX(${end})`, background: '#c5351f', offset: 0.51, easing: 'ease-out' },
+    { transform: 'translateX(0)', background: '#c5351f' }
+  ], 950);
+}
+setInterval(retry, 1000);
+
+// Contact
+const copy = document.querySelector('#copy');
+copy.hidden = !navigator.clipboard;
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(text('#email'));
+    copy.textContent = 'Copied';
+  } catch {
+    copy.textContent = 'Copy failed';
+  }
+  setTimeout(() => { copy.textContent = 'Copy email'; }, 2000);
+});
+
+const composer = document.querySelector('#composer');
+composer.hidden = false;
+composer.addEventListener('submit', event => {
+  event.preventDefault();
+  const { subject, message } = Object.fromEntries(new FormData(composer));
+  const output = composer.querySelector('output');
+  const status = message.trim() ? 202 : 400;
+  record('/messages', 'POST', status);
+  output.classList.toggle('fault', status === 400);
+  output.textContent = status === 400
+    ? 'Enter a message first.'
+    : 'Your email app opens with this draft. Nothing is sent until you send it there.';
+  if (status === 202) {
+    location.href = `${document.querySelector('#email').href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  }
+});
+
+document.querySelector('#motion').addEventListener('click', () => {
+  paused = !paused;
+  updateMotion();
+  record('/settings', 'PATCH', 204);
+});
+
+document.querySelector('#open-hood').addEventListener('click', event => {
+  const panel = document.querySelector('#panel');
+  panel.hidden = !panel.hidden;
+  event.currentTarget.setAttribute('aria-expanded', String(!panel.hidden));
+});
+
+document.querySelector('.hood').hidden = false;
+setInterval(() => { if (!paused) showFigures(); }, 1000);
+updateMotion();
+const [initialView, initialPage] = readLocation();
+record(initialView === 'page' ? pathOf(initialPage) : '/');
+setView(initialView, initialPage);
+</script>
+</body>
+</html>

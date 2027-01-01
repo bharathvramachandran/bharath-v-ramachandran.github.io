@@ -1,0 +1,8 @@
+# Bharath V Ramachandran
+
+> Backend developer at Zoho Corporation. I build what runs behind the screen: APIs, data and AI agents, mostly in Java and SQL.
+
+## Profile
+
+- [Profile in Markdown](https://bharathvramachandran.github.io/bharath-v-ramachandran.github.io/profile.md): experience, skills, education and contact details
+- [Profile in JSON](https://bharathvramachandran.github.io/bharath-v-ramachandran.github.io/profile.json): the same data, structured
